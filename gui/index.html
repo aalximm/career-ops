@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; frame-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>career-ops</title>
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e3e3e0;
+  --accent: #2f5bd3; --accent-ink: #fff; --hover: #f0f2f8;
+  --good: #1f8a4c; --mid: #b7791f; --bad: #c0392b; --warn-bg: #fff6e0;
+  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.05);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141416; --panel: #1d1d20; --ink: #ececee; --muted: #9a9aa2; --line: #2e2e33;
+    --accent: #7c9cff; --accent-ink: #0e1020; --hover: #24262e; --good: #4cc47f; --mid: #e0a84a; --bad: #ff6b5b; --warn-bg: #3a2f14;
+    --shadow: 0 1px 2px rgba(0,0,0,.4); }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+code { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--hover); padding: 1px 5px; border-radius: 4px; }
+code.copy { cursor: copy; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 6px 12px; cursor: pointer; }
+button:hover:not(:disabled) { background: var(--hover); }
+button:disabled, input:disabled, select:disabled { opacity: .5; cursor: not-allowed; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button.primary:hover:not(:disabled) { filter: brightness(1.08); background: var(--accent); }
+button.icon { border: 0; background: none; font-size: 16px; }
+input[type=search], input[type=text], input[type=url], input[type=number], select {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px; min-width: 0; }
+input[type=number] { width: 70px; }
+.muted { color: var(--muted); }
+.hint { color: var(--muted); font-size: 12.5px; margin: 8px 0; }
+.hint.bad, .bad { color: var(--bad); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.grow { flex: 1; }
+.nowrap { white-space: nowrap; }
+.pad { padding: 12px; }
+
+/* welcome */
+#welcome { max-width: 620px; margin: 10vh auto; padding: 0 16px; }
+#welcome h1 { font-size: 28px; margin: 0 0 8px; }
+#welcome .card { padding: 24px; }
+#welcome ol { padding-left: 20px; } #welcome li { margin: 6px 0; }
+.big { font-size: 16px; padding: 10px 18px; }
+
+/* shell */
+header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 16px; padding: 8px 16px; flex-wrap: wrap; }
+.brand { font-weight: 700; letter-spacing: -.01em; }
+nav.tabs { display: flex; gap: 4px; }
+nav.tabs button { border: 0; background: none; padding: 6px 12px; border-radius: 7px; color: var(--muted); font-weight: 500; }
+nav.tabs button.active { background: var(--hover); color: var(--ink); }
+nav.tabs .count { font-size: 11px; background: var(--line); color: var(--ink); border-radius: 9px; padding: 0 6px; margin-left: 4px; }
+.badge { font-size: 11px; border-radius: 9px; padding: 1px 8px; border: 1px solid var(--line); }
+.badge.rw { color: var(--good); border-color: var(--good); } .badge.ro { color: var(--mid); border-color: var(--mid); }
+#banner { background: var(--warn-bg); border-bottom: 1px solid var(--line); padding: 8px 16px; font-size: 13px; }
+main { padding: 16px; max-width: 1400px; margin: 0 auto; }
+
+.toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.toolbar input[type=search] { width: 280px; max-width: 100%; }
+label.inline { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow); margin: 12px 0; }
+.card h3 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.empty { text-align: center; color: var(--muted); padding: 48px 16px; }
+
+/* tables */
+.table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; background: var(--panel); position: sticky; top: 0; }
+button.th { border: 0; background: none; padding: 0; font-weight: 600; color: var(--muted); }
+table.jobs tbody tr { cursor: pointer; } table.jobs tbody tr:hover, table.jobs tbody tr:focus { background: var(--hover); outline: none; }
+tr:last-child td { border-bottom: 0; }
+.empty-row { text-align: center; color: var(--muted); padding: 24px; }
+.score { font-weight: 700; font-variant-numeric: tabular-nums; }
+.score.hi { color: var(--good); } .score.mid { color: var(--mid); } .score.lo { color: var(--bad); }
+.pill { display: inline-block; font-size: 12px; padding: 1px 9px; border-radius: 10px; background: var(--hover); border: 1px solid var(--line); white-space: nowrap; }
+.s-applied, .s-responded { color: var(--accent); border-color: var(--accent); }
+.s-interview, .s-assessment, .s-offer, .s-hired { color: var(--good); border-color: var(--good); }
+.s-rejected, .s-discarded, .s-skip { color: var(--muted); }
+
+/* drawer */
+#drawer { position: fixed; inset: 0 0 0 auto; width: min(760px, 100vw); background: var(--bg); border-left: 1px solid var(--line);
+  box-shadow: -8px 0 32px rgba(0,0,0,.15); overflow-y: auto; z-index: 10; padding: 16px 20px 40px; }
+.drawer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.drawer-head h2 { margin: 2px 0; font-size: 22px; } .role { font-size: 15px; }
+.meta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+#status-form .row > input { flex: 1; min-width: 180px; }
+ul.notes { margin: 0; padding-left: 18px; } ul.notes li { margin: 3px 0; }
+.files-list { margin: 0; padding-left: 18px; }
+
+/* cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.job-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow); }
+.job-card.warn { border-color: var(--mid); }
+.jc-top { display: flex; justify-content: space-between; gap: 8px; } .jc-top .muted { font-size: 12px; white-space: nowrap; }
+.jc-role { font-size: 15px; } .jc-note { font-size: 12.5px; color: var(--mid); }
+.jc-actions { margin-top: auto; padding-top: 6px; display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+details.processed { margin-top: 20px; } details.processed summary { cursor: pointer; color: var(--muted); }
+ul.plain { list-style: none; padding: 0; } ul.plain li { padding: 4px 0; border-bottom: 1px solid var(--line); }
+
+/* split views */
+.split { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; }
+.side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; position: sticky; top: 64px; max-height: calc(100vh - 90px); overflow-y: auto; }
+.side-item { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 9px 12px; background: none; word-break: break-all; }
+.side-item small { display: block; color: var(--muted); font-size: 11.5px; word-break: normal; }
+.side-item.active { background: var(--hover); box-shadow: inset 3px 0 0 var(--accent); }
+.crumbs { padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.crumbs button { border: 0; background: none; padding: 0; color: var(--accent); }
+.ed-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.ed-head h2 { margin: 0; font-size: 18px; }
+#pf-text { width: 100%; min-height: 65vh; resize: vertical; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel);
+  font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; tab-size: 2; }
+pre.raw { white-space: pre-wrap; word-break: break-word; font: 12.5px/1.5 ui-monospace, Menlo, monospace; max-height: 75vh; overflow: auto; }
+.preview-frame { width: 100%; height: 75vh; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.preview-img { max-width: 100%; border-radius: 8px; }
+
+/* rendered markdown */
+.md { overflow-wrap: anywhere; }
+.md h1 { font-size: 20px; } .md h2 { font-size: 17px; margin-top: 22px; } .md h3 { font-size: 15px; }
+.md table { font-size: 13px; } .md .table-wrap { margin: 10px 0; box-shadow: none; }
+.md blockquote { margin: 8px 0; padding: 2px 12px; border-left: 3px solid var(--line); color: var(--muted); }
+.md pre { background: var(--hover); padding: 10px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; }
+.md pre code { background: none; padding: 0; }
+.md li.nested { margin-left: 18px; }
+.md p.field { margin: 2px 0; }
+.report { max-width: 100%; }
+#add-url-input { flex: 1; min-width: 220px; }
+
+#toasts { position: fixed; bottom: 16px; right: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 20; max-width: min(460px, calc(100vw - 32px)); }
+.toast { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--good); border-radius: 8px; padding: 10px 14px; box-shadow: var(--shadow); }
+.toast.error { border-left-color: var(--bad); } .toast.info { border-left-color: var(--accent); }
+
+@media (max-width: 800px) {
+  .split { grid-template-columns: 1fr; }
+  .side { position: static; max-height: 40vh; }
+  main { padding: 12px 16px; }
+  .toolbar input[type=search] { width: 100%; }
+}
+[hidden] { display: none !important; }
+</style>
+<!-- Optional full YAML validation; present after `npm install`. Absent → light checks only. -->
+<script src="../node_modules/js-yaml/dist/browser/js-yaml.umd.min.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</head>
+<body>
+<section id="welcome">
+  <h1>career-ops</h1>
+  <p class="muted">A local view over your career-ops files. Nothing is uploaded and no server runs: this page reads and writes only the folder you choose.</p>
+  <div class="card">
+    <ol>
+      <li>Click <strong>Open project folder</strong> and choose your <code>career-ops</code> folder (the one that contains <code>cv.md</code> and <code>data/</code>).</li>
+      <li>Allow the browser to view and edit files in it.</li>
+      <li>Browse jobs, update statuses and edit your profile. Agents keep writing the same files, so the GUI and the CLI always agree.</li>
+    </ol>
+    <div class="row">
+      <button id="pick" class="primary big">Open project folder</button>
+      <button id="reconnect" class="big" hidden>Reopen</button>
+    </div>
+    <p id="fsa-note" class="hint" hidden>This browser cannot write to folders, so it opens your files read-only. Use Chrome, Edge, Brave or Arc to edit.</p>
+    <input id="upload-input" type="file" webkitdirectory directory multiple hidden>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <span class="brand">career-ops</span>
+    <nav class="tabs">
+      <button data-view="jobs">Jobs <span class="count" id="count-jobs">0</span></button>
+      <button data-view="suggested">Suggested <span class="count" id="count-suggested">0</span></button>
+      <button data-view="profile">Profile</button>
+      <button data-view="files">Files</button>
+    </nav>
+    <span class="grow"></span>
+    <span class="muted">📁 <span id="folder-name"></span></span>
+    <span id="mode-badge" class="badge"></span>
+    <button id="reload" title="Re-read every file from disk">Reload</button>
+    <button id="switch">Change folder</button>
+  </header>
+  <div id="banner" hidden></div>
+  <main id="main"></main>
+</div>
+<aside id="drawer" hidden><div id="drawer-body"></div></aside>
+<div id="toasts" aria-live="polite"></div>
+</body>
+</html>
